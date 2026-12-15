@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-214-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2146",
+  "ontologySha256": "1cb0137e913b7323231a6d396c80b603530a0f118a3aac3341bcc347932bf2db",
+  "ontologyMetadataSha256": "06c32b25607571555f8de39a461ee15b2f30e91ea475104d71e53c8e90690ac9",
+  "sdkTreeSha256": "866cd863ddbf5f9da4de8ae92db0bd34102093cb733af6f22b584e1373d53f25",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "034cb2dfb7e9f1b5cd8f9f03dd98ae00755dd2bd1d0b4ac692e1aba161430a28"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "604806fe1435d66179d238183707b3c24530b5493bc1674ebc38707becca6d71"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "443b463610c3273747a9c87e9848f2f2626d0c0988dbde627a8fe2f8f21a3fd3"
+    },
+    {
+      "path": "sdk/ontology/actions/activateGovernorPolicy.ts",
+      "sha256": "a2df01b9dc185df5fee2dc7127d989727da0227cbb1ff2fa6d736e0828d08267"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
+      "sha256": "d0fab4ef3b1aa0dfded669b9349c8ff35b5debc87c270098b2150fa08344c528"
+    },
+    {
+      "path": "sdk/ontology/actions/approveMinePlanReview.ts",
+      "sha256": "566309853ad6328efb6a7b985775113e1b4a3832fdf7f1b937db720753a094b0"
+    },
+    {
+      "path": "sdk/ontology/actions/draftOreProcessingDesign.ts",
+      "sha256": "dd29b9d379f855c689b2a0f56597ab775b709afe72a7bbefad9f21e32255cadf"
+    },
+    {
+      "path": "sdk/ontology/actions/runProcessPhysicsProbe.ts",
+      "sha256": "bed6aa6e1e85fddb1a9a0ee9dca11c1d48fdd7825ee72881e3fd107b17973b3f"
+    },
+    {
+      "path": "sdk/ontology/actions/submitMetallurgicalAnalysis.ts",
+      "sha256": "706e8b18692114da9c797857c6f753a0b978e9e3bdbcd86d38374df4ac942a83"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "b8a8b002f70507e861b30cdc20d02d49942e7e6fa3391708d71c396e7ecd2021"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "4a5a23d7b7cbc4d7103d0a8e401a88ebeb090f2b5435138a7fbac5da05a2da45"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "b52e3239816e47214a7f6e42bad5408a8ce794f846bad3d1e52bc6574479af86"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorPolicy.ts",
+      "sha256": "bff7e8efebee2559ac0faf1c539a08b254a1c8be2b7d617b32134426af5a28fe"
+    },
+    {
+      "path": "sdk/ontology/objects/MetallurgicalAnalysis.ts",
+      "sha256": "75d0b50030193b6e64df37899c3330ab3b4f5f2600e68445a758fdfcba0c820d"
+    },
+    {
+      "path": "sdk/ontology/objects/MinePlanReview.ts",
+      "sha256": "1d164d6f1a2459b30e322cbec34b0bcfc30e9fae662b6e6fcbdc3893cdeee22f"
+    },
+    {
+      "path": "sdk/ontology/objects/OreProcessingDesign.ts",
+      "sha256": "80d2efd70f1f96ec8a5af95f663a1c480806a6105aee3fc83c9584dd9803f2f6"
+    },
+    {
+      "path": "sdk/ontology/objects/ProcessPhysicsProbe.ts",
+      "sha256": "a96b16ac80864e605f0cbcc9d73a58e1adae30b948b3d03853892954cafb05ce"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2146
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.miningengineeringsupport.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2146")
+  (:iri-base "https://itonami.cloud/ns/mining-engineering-support#")
+
+  (class :mining-engineering-support/OreProcessingDesign
+    (:extends [:kotoba/Resource])
+    (:implements [:mining-engineering-support/DomainGovernedArtifact])
+    (:primary-key :mining-engineering-support/entityId)
+    (:required [:mining-engineering-support/entityId :mining-engineering-support/oreType :mining-engineering-support/throughputTonnesPerHour :mining-engineering-support/recoveryPercent :mining-engineering-support/flowSheetVersion :mining-engineering-support/isDraft])
+    (:invariant "A design artifact must remain in draft status until a licensed mining engineer has reviewed and approved it; no design may be marked certifi")
+    (:meaning "S-form specification for ore-processing design artifacts"))
+
+  (class :mining-engineering-support/MetallurgicalAnalysis
+    (:extends [:kotoba/Resource])
+    (:implements [:mining-engineering-support/DomainGovernedArtifact])
+    (:primary-key :mining-engineering-support/entityId)
+    (:required [:mining-engineering-support/entityId :mining-engineering-support/sampleBatchId :mining-engineering-support/assayMethod :mining-engineering-support/gradePercent :mining-engineering-support/liberationPercent :mining-engineering-support/isCertified :mining-engineering-support/completedAt])
+    (:invariant "An analysis record must have a valid sampleBatchId linking to a sampling batch, and gradePercent must be non-negative and less than or equal")
+    (:meaning "S-form specification for metallurgical analysis records"))
+
+  (class :mining-engineering-support/MinePlanReview
+    (:extends [:kotoba/Resource])
+    (:implements [:mining-engineering-support/DomainGovernedArtifact])
+    (:primary-key :mining-engineering-support/entityId)
+    (:required [:mining-engineering-support/entityId :mining-engineering-support/planRevision :mining-engineering-support/reviewScope :mining-engineering-support/findingsCount :mining-engineering-support/severityLevel :mining-engineering-support/isApproved :mining-engineering-support/reviewedAt])
+    (:invariant "A review cannot be marked isApproved=true unless findingsCount has been recorded and severityLevel is not 'critical' without an explicit esc")
+    (:meaning "S-form specification for mine-plan review records"))
+
+  (class :mining-engineering-support/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:mining-engineering-support/DomainGovernedArtifact])
+    (:primary-key :mining-engineering-support/entityId)
+    (:required [:mining-engineering-support/entityId :mining-engineering-support/actorId :mining-engineering-support/actionType :mining-engineering-support/payloadHash :mining-engineering-support/governorDecision :mining-engineering-support/isImmutable :mining-engineering-support/recordedAt])
+    (:invariant "Once isImmutable=true, no subsequent mutation of the entry is permitted; payloadHash must be a valid SHA-256 hex digest and recordedAt must")
+    (:meaning "S-form specification for append-only audit ledger entries"))
+
+  (class :mining-engineering-support/ProcessPhysicsProbe
+    (:extends [:kotoba/Resource])
+    (:implements [:mining-engineering-support/DomainGovernedArtifact])
+    (:primary-key :mining-engineering-support/entityId)
+    (:required [:mining-engineering-support/entityId :mining-engineering-support/solverName :mining-engineering-support/inputParameters :mining-engineering-support/outputMetrics :mining-engineering-support/exitCode :mining-engineering-support/isValid :mining-engineering-support/measuredAt])
+    (:invariant "A probe with exitCode=2 (measurement failure) must have isValid=false; a probe with isValid=true must have exitCode=0.")
+    (:meaning "S-form specification for physical-AI bot measurement records"))
+
+  (class :mining-engineering-support/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:mining-engineering-support/DomainGovernedArtifact])
+    (:primary-key :mining-engineering-support/entityId)
+    (:required [:mining-engineering-support/entityId :mining-engineering-support/policyName :mining-engineering-support/scopeCategory :mining-engineering-support/decisionMode :mining-engineering-support/maxDraftIterations :mining-engineering-support/isActive :mining-engineering-support/enforcedAt])
+    (:invariant "A policy with decisionMode='block' must have isActive=true to be enforced; maxDraftIterations must be a positive integer greater than zero.")
+    (:meaning "S-form specification for governor policy definitions"))
+
+  (relation :mining-engineering-support/designSupportsAnalysis
+    (:from :mining-engineering-support/OreProcessingDesign)
+    (:to :mining-engineering-support/MetallurgicalAnalysis)
+    (:foreign-key :mining-engineering-support/entityId))
+
+  (relation :mining-engineering-support/analysisFeedsDesign
+    (:from :mining-engineering-support/MetallurgicalAnalysis)
+    (:to :mining-engineering-support/OreProcessingDesign)
+    (:foreign-key :mining-engineering-support/entityId))
+
+  (relation :mining-engineering-support/reviewCoversDesign
+    (:from :mining-engineering-support/MinePlanReview)
+    (:to :mining-engineering-support/OreProcessingDesign)
+    (:foreign-key :mining-engineering-support/entityId))
+
+  (relation :mining-engineering-support/ledgerRecordsAction
+    (:from :mining-engineering-support/AuditLedgerEntry)
+    (:to :mining-engineering-support/GovernorPolicy)
+    (:foreign-key :mining-engineering-support/entityId))
+
+  (relation :mining-engineering-support/probeValidatesDesign
+    (:from :mining-engineering-support/ProcessPhysicsProbe)
+    (:to :mining-engineering-support/OreProcessingDesign)
+    (:foreign-key :mining-engineering-support/entityId))
+
+  (action :mining-engineering-support/draft-ore-processing-design
+    (:target :mining-engineering-support/OreProcessingDesign)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new ore-processing design artifact with initial flow sheet and reagent specifications for licensed engineer review."))
+
+  (action :mining-engineering-support/submit-metallurgical-analysis
+    (:target :mining-engineering-support/MetallurgicalAnalysis)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a completed metallurgical analysis record with assay results and liberation data for inclusion in the design review pipeline."))
+
+  (action :mining-engineering-support/approve-mine-plan-review
+    (:target :mining-engineering-support/MinePlanReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a mine-plan review as approved, recording the licensed engineer's sign-off determination."))
+
+  (action :mining-engineering-support/append-audit-ledger-entry
+    (:target :mining-engineering-support/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends a new immutable entry to the audit ledger capturing an actor action, governor decision, or engineering determination."))
+
+  (action :mining-engineering-support/run-process-physics-probe
+    (:target :mining-engineering-support/ProcessPhysicsProbe)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes a physics.edn solver measurement via the physical-AI bot and records the probe result for design validation."))
+
+  (action :mining-engineering-support/activate-governor-policy
+    (:target :mining-engineering-support/GovernorPolicy)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Activates or deactivates a governor policy rule governing actor actions within the engineering support boundary."))
+
+)
