@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace appendAuditLedgerEntry {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    actionType: {
-      displayName: 'ActionType';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    actorId: {
-      displayName: 'ActorId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -35,12 +47,6 @@ export namespace appendAuditLedgerEntry {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,29 +59,35 @@ export namespace appendAuditLedgerEntry {
       nullable: false;
       type: 'string';
     };
-    governorDecision: {
-      displayName: 'GovernorDecision';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    isImmutable: {
-      displayName: 'IsImmutable';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    payloadHash: {
-      displayName: 'PayloadHash';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    recordedAt: {
-      displayName: 'RecordedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,30 +104,34 @@ export namespace appendAuditLedgerEntry {
   };
 
   /**
-   * Appends a new immutable entry to the audit ledger capturing an actor action, governor decision, or engineering determination.
+   * Deterministically register a ISCO-2146 concept node from the official codebook.
    */
   export interface Params {
-    readonly actionType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly actorId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorDecision?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly isImmutable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly payloadHash: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recordedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace appendAuditLedgerEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Appends a new immutable entry to the audit ledger capturing an actor action, governor decision, or engineering determination.
+     * Deterministically register a ISCO-2146 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: appendAuditLedgerEntry.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<appendAuditLedgerEntry.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Appends a new immutable entry to the audit ledger capturing an actor action, governor decision, or engineering determination.
+ * Deterministically register a ISCO-2146 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} actionType
- * @param {ActionParam.PrimitiveType<"string">} actorId
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorDecision]
- * @param {ActionParam.PrimitiveType<"boolean">} [isImmutable]
- * @param {ActionParam.PrimitiveType<"string">} payloadHash
- * @param {ActionParam.PrimitiveType<"timestamp">} [recordedAt]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface appendAuditLedgerEntry extends ActionDefinition<appendAuditLedgerEntry.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'appendAuditLedgerEntry';
-    description: 'Appends a new immutable entry to the audit ledger capturing an actor action, governor decision, or engineering determination.';
-    displayName: 'Append Audit Ledger Entry';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-2146 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      AuditLedgerEntry: {
+      Isco2146ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: appendAuditLedgerEntry.ParamsDefinition;
-    rid: 'ri.action.append-audit-ledger-entry';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'append-audit-ledger-entry';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: appendAuditLedgerEntry.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'appendAuditLedgerEntry';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'append-audit-ledger-entry';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const appendAuditLedgerEntry: appendAuditLedgerEntry = {
-  apiName: 'appendAuditLedgerEntry',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'append-audit-ledger-entry',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

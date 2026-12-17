@@ -1,23 +1,16 @@
-export {
-  activateGovernorPolicy,
-  appendAuditLedgerEntry,
-  approveMinePlanReview,
-  draftOreProcessingDesign,
-  runProcessPhysicsProbe,
-  submitMetallurgicalAnalysis,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  GovernorPolicy,
-  MetallurgicalAnalysis,
-  MinePlanReview,
-  OreProcessingDesign,
-  ProcessPhysicsProbe,
+  RepositoryAnchor,
+  Isco2146ConceptNode,
+  Isco2146CrosswalkEdge,
+  Isco2146Receipt,
+  Isco2146SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

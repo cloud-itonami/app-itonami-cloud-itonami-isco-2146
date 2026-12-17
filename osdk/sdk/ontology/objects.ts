@@ -1,6 +1,6 @@
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { GovernorPolicy } from './objects/GovernorPolicy.js';
-export { MetallurgicalAnalysis } from './objects/MetallurgicalAnalysis.js';
-export { MinePlanReview } from './objects/MinePlanReview.js';
-export { OreProcessingDesign } from './objects/OreProcessingDesign.js';
-export { ProcessPhysicsProbe } from './objects/ProcessPhysicsProbe.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isco2146ConceptNode } from './objects/Isco2146ConceptNode.js';
+export { Isco2146CrosswalkEdge } from './objects/Isco2146CrosswalkEdge.js';
+export { Isco2146Receipt } from './objects/Isco2146Receipt.js';
+export { Isco2146SchemeEntry } from './objects/Isco2146SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
