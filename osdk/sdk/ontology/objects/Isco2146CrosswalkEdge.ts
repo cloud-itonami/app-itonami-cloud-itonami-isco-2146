@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OreProcessingDesign } from './OreProcessingDesign.js';
+import type { Isco2146ConceptNode } from './Isco2146ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace MetallurgicalAnalysis {
+export namespace Isco2146CrosswalkEdge {
   export type PropertyKeys =
-    | 'assayMethod'
-    | 'completedAt'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'gradePercent'
-    | 'isCertified'
-    | 'liberationPercent'
-    | 'sampleBatchId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly feedingDesigns: OreProcessingDesign.ObjectSet;
-    readonly supportedDesign: $SingleLinkAccessor<OreProcessingDesign>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2146ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssayMethod'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assayMethod: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace MetallurgicalAnalysis {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,27 +82,33 @@ export namespace MetallurgicalAnalysis {
     /**
      *   property status: active
      *
-     *   display name: 'GradePercent'
+     *   display name: 'MappingRelation'
      */
-    readonly gradePercent: $PropType['double'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsCertified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isCertified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LiberationPercent'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly liberationPercent: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SampleBatchId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sampleBatchId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,35 +124,35 @@ export namespace MetallurgicalAnalysis {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<MetallurgicalAnalysis, MetallurgicalAnalysis.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2146CrosswalkEdge, Isco2146CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MetallurgicalAnalysis.Props = keyof MetallurgicalAnalysis.Props,
-  > = $Osdk.Instance<MetallurgicalAnalysis, OPTIONS, K>;
+    K extends keyof Isco2146CrosswalkEdge.Props = keyof Isco2146CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2146CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof MetallurgicalAnalysis.Props = keyof MetallurgicalAnalysis.Props,
+    K extends keyof Isco2146CrosswalkEdge.Props = keyof Isco2146CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface MetallurgicalAnalysis extends $ObjectTypeDefinition {
+export interface Isco2146CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'MetallurgicalAnalysis';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco2146CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: MetallurgicalAnalysis.ObjectSet;
-    props: MetallurgicalAnalysis.Props;
-    linksType: MetallurgicalAnalysis.Links;
-    strictProps: MetallurgicalAnalysis.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'MetallurgicalAnalysis';
-    description: 'A metallurgical test report or analysis record covering sampling, assay results, liberation studies, and bench-scale testwork.';
-    displayName: 'Metallurgical Analysis';
+    objectSet: Isco2146CrosswalkEdge.ObjectSet;
+    props: Isco2146CrosswalkEdge.Props;
+    linksType: Isco2146CrosswalkEdge.Links;
+    strictProps: Isco2146CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2146CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2146 concepts to external registries.';
+    displayName: 'ISCO-2146 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,31 +160,30 @@ export interface MetallurgicalAnalysis extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      feedingDesigns: $ObjectMetadata.Link<OreProcessingDesign, true>;
-      supportedDesign: $ObjectMetadata.Link<OreProcessingDesign, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2146ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssayMethod'
+       *   display name: 'CanonicalTargetId'
        */
-      assayMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'ConceptNodeId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,15 +193,15 @@ export interface MetallurgicalAnalysis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,27 +217,33 @@ export interface MetallurgicalAnalysis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GradePercent'
+       *   display name: 'MappingRelation'
        */
-      gradePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsCertified'
+       *   display name: 'OntologyVerificationState'
        */
-      isCertified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LiberationPercent'
+       *   display name: 'RepositoryAnchorId'
        */
-      liberationPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SampleBatchId'
+       *   display name: 'TargetConceptCode'
        */
-      sampleBatchId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,21 +257,21 @@ export interface MetallurgicalAnalysis extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.MetallurgicalAnalysis';
+    rid: 'ri.Isco2146CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const MetallurgicalAnalysis = {
+export const Isco2146CrosswalkEdge = {
   type: 'object',
-  apiName: 'MetallurgicalAnalysis',
+  apiName: 'Isco2146CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.MetallurgicalAnalysis',
+    rid: 'ri.Isco2146CrosswalkEdge',
   },
-} satisfies MetallurgicalAnalysis & { internalDoNotUseMetadata: { rid: string } } as MetallurgicalAnalysis;
+} satisfies Isco2146CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2146CrosswalkEdge;
